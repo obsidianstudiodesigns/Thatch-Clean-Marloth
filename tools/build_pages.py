@@ -36,7 +36,7 @@ def page(slug, title, desc, body, robots="index, follow"):
 <link rel="apple-touch-icon" href="{'/Thatch-Clean-Marloth/' if slug == '404.html' else ''}apple-touch-icon.png">
 <link rel="manifest" href="{'/Thatch-Clean-Marloth/' if slug == '404.html' else ''}site.webmanifest">
 {'<base href="/Thatch-Clean-Marloth/">' if slug == '404.html' else ''}
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
@@ -136,7 +136,7 @@ TERMS = f"""<div class="legal-head"><div class="wrap"><h1>Terms of use</h1><p>La
 </ul>
 
 <h2>3. Bookings and access</h2>
-<p>Thatch cleaning runs over two visits: fumigation the day before, and cleaning and the freshener mist the next day. Please give us safe access to the areas being treated and let us know about pets, people with allergies or respiratory conditions, and anything fragile near the work area, so we can plan around them.</p>
+<p>Every house is different, so how long a job takes depends on the size of the thatch and how much has built up. We will give you an estimate with your quote. Please give us safe access to the areas being treated and let us know about pets, people with allergies or respiratory conditions, and anything fragile near the work area, so we can plan around them.</p>
 
 <h2>4. Payment</h2>
 <p>Payment terms are stated on your quote or invoice.</p>

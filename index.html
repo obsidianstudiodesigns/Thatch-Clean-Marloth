@@ -38,7 +38,7 @@
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-arch-702.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <script type="application/ld+json">
@@ -264,18 +264,25 @@
         <h2 class="h2 rv" id="process-title">The method, step by step.</h2>
         <p class="lead rv rv-d1">Every house is different, so every job is planned around yours. The method stays the same, done with the right equipment so nothing is missed and nothing is damaged.</p>
       </div>
+      <figure class="process__film rv">
+        <video class="process__video" src="assets/video/thatch-vacuuming.mp4" poster="assets/img/video-poster-848.webp" width="848" height="478" muted loop playsinline controls preload="metadata" aria-label="Thatch Clean vacuuming a thatch ceiling"></video>
+        <figcaption>Our team vacuuming a thatch ceiling. Tap for sound.</figcaption>
+      </figure>
       <div class="process__grid">
-        <figure class="process__media rv">
-          <video class="process__video" src="assets/video/thatch-vacuuming.mp4" poster="assets/img/video-poster-848.webp" width="848" height="478" muted loop playsinline controls preload="metadata" aria-label="Thatch Clean vacuuming a thatch ceiling"></video>
-          <figcaption>Our team vacuuming a thatch ceiling. Tap for sound.</figcaption>
-        </figure>
+        <div class="process__media" aria-hidden="true">
+          <img class="on" data-step="0" src="assets/img/fumigate-960.webp" alt="" width="960" height="1280" loading="lazy">
+          <img data-step="1" src="assets/img/vacuum-960.webp" alt="" width="960" height="1280" loading="lazy">
+          <img data-step="2" src="assets/img/mist-960.webp" alt="" width="960" height="1280" loading="lazy">
+        </div>
         <ol class="steps">
-          <li class="step active">
+          <li class="step active" data-step="0">
+            <div class="step__img"><img src="assets/img/fumigate-600.webp" alt="Worker on a scaffold tower fumigating a thatch ceiling with a backpack mist blower, furniture covered below" width="600" height="800" loading="lazy"></div>
             <span class="step__num" aria-hidden="true">1</span>
             <h3>Fumigation</h3>
             <p>The ceiling is fumigated the day before the vacuuming, so the treatment can work on the mites, insects and eggs hidden deep in the thatch.</p>
           </li>
-          <li class="step">
+          <li class="step" data-step="1">
+            <div class="step__img"><img src="assets/img/vacuum-600.webp" alt="Worker on a scaffold vacuuming a thatch ceiling with a long hose and an industrial vacuum below" width="600" height="800" loading="lazy"></div>
             <span class="step__num" aria-hidden="true">2</span>
             <h3>Beams cleaned, ceiling vacuumed</h3>
             <p>We clean the beams and vacuum the entire ceiling with a three-motor vacuum, working from special scaffold ladders for safety. Beam cleaning is included in the price, because most people don't have the equipment to reach them.</p>
@@ -286,12 +293,13 @@
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Droppings</li>
             </ul>
           </li>
-          <li class="step">
+          <li class="step" data-step="2">
+            <div class="step__img"><img src="assets/img/mist-600.webp" alt="Worker on a scaffold tower spraying a fresh fragrance mist onto clean thatch" width="600" height="800" loading="lazy"></div>
             <span class="step__num" aria-hidden="true">3</span>
             <h3>Fresh fragrance</h3>
             <p>A fresh-smelling fragrance is sprayed onto the ceiling with a mist blower, so the room smells clean when we leave.</p>
           </li>
-          <li class="step">
+          <li class="step" data-step="2">
             <span class="step__num" aria-hidden="true">4</span>
             <h3>We clean up after ourselves</h3>
             <p>Once the machine is out of your lodge, house or restaurant, our staff clean up, so you are left with a clean room as well as a clean ceiling.</p>

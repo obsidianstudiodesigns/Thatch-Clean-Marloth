@@ -330,15 +330,12 @@ section{position:relative}
 .problem__img--collage .big{grid-row:span 2;border-radius:var(--radius)}
 @media (max-width:860px){.problem__img--collage{aspect-ratio:4/4.2}}
 
-/* process video */
-.process__media{margin:0;aspect-ratio:auto;background:none;box-shadow:none;overflow:visible}
+/* process video, above the steps */
+.process__film{margin:clamp(40px,5vw,64px) 0 0;max-width:880px}
 .process__video{display:block;width:100%;height:auto;aspect-ratio:848/478;border-radius:var(--radius);background:var(--navy-2);box-shadow:0 40px 80px -30px rgba(3,14,30,.7);object-fit:cover}
-.process__media figcaption{margin-top:14px;font-size:13.5px;color:var(--on-navy-2)}
-.step{min-height:38vh}
-@media (max-width:860px){
-  .process__media{display:block;position:static}
-  .step{min-height:0}
-}
+.process__film figcaption{margin-top:14px;font-size:13.5px;color:var(--on-navy-2)}
+.step{min-height:46vh}
+@media (max-width:860px){.step{min-height:0}}
 
 /* benefits */
 .benefits{background:var(--sky)}

@@ -21,11 +21,16 @@ GOLD = (240, 180, 41)
 ON = (238, 244, 251)
 ON2 = (185, 203, 227)
 
-# Client photos only (no AI images). Raw files: _source/client/ (copied from Content/).
-# c1 clean thatch + scaffold ladder, c2 web on a fan light, c3 web under the thatch edge,
-# c4 webs by an aircon, c5 clean thatch ceiling, c6 "From weathered to wow" flyer.
+# Client photos everywhere, except the three worker photos in How it works
+# (fumigate / vacuum / mist), which were asked to stay. Raw client files: _source/client/
+# (copied from Content/). c1 clean thatch + scaffold ladder, c2 web on a fan light,
+# c3 web under the thatch edge, c4 webs by an aircon, c5 clean thatch ceiling,
+# c6 "From weathered to wow" flyer.
 # name: (source, crop as fractions l, t, r, b or None, widths)
 IMAGES = {
+    "fumigate": ("gen/fumigate.png", None, (600, 960)),
+    "vacuum": ("gen/vacuum.png", None, (600, 960)),
+    "mist": ("gen/mist.png", None, (600, 960)),
     "hero-arch": ("client/c5.jpg", (.33, 0, .88, 1), (540, 702)),
     "scaffold": ("client/c1.jpg", None, (600, 960)),
     "webs-aircon": ("client/c4.jpg", None, (600, 1000)),

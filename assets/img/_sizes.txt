@@ -1,9 +1,8 @@
-hero-wide: 960x540, 1536x864
-hero-tall: 540x960, 864x1536
-cobweb: 720x540, 1280x960
-fumigate: 600x800, 960x1280
-vacuum: 600x800, 960x1280
-mist: 600x800, 960x1280
-deck: 720x540, 1280x960
-house: 960x720, 1280x960
-landscape: 960x540, 1536x864
+hero-arch: 540x736, 702x957
+scaffold: 600x800, 960x1280
+webs-aircon: 600x800, 1000x1333
+webs-fan: 480x538
+webs-edge: 480x538
+deck-before-after: 390x430
+beams-before-after: 538x213
+video-poster: 848x478

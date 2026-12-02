@@ -36,7 +36,7 @@ def page(slug, title, desc, body, robots="index, follow"):
 <link rel="apple-touch-icon" href="{'/Thatch-Clean-Marloth/' if slug == '404.html' else ''}apple-touch-icon.png">
 <link rel="manifest" href="{'/Thatch-Clean-Marloth/' if slug == '404.html' else ''}site.webmanifest">
 {'<base href="/Thatch-Clean-Marloth/">' if slug == '404.html' else ''}
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
@@ -70,7 +70,7 @@ def page(slug, title, desc, body, robots="index, follow"):
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -186,7 +186,7 @@ def main():
     for path, pri, freq in urls:
         xml.append(f"  <url>\n    <loc>{BASE}{path}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{pri}</priority>")
         if path == "":
-            xml.append(f"    <image:image><image:loc>{BASE}assets/img/hero-wide-1536.webp</image:loc></image:image>")
+            xml.append(f"    <image:image><image:loc>{BASE}assets/img/hero-arch-702.webp</image:loc></image:image>")
             xml.append(f"    <image:image><image:loc>{BASE}assets/img/og-share.jpg</image:loc></image:image>")
         xml.append("  </url>")
     xml.append("</urlset>")

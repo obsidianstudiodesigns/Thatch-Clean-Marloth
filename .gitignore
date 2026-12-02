@@ -2,3 +2,4 @@ _source/
 __pycache__/
 *.pyc
 .claude/
+Content/

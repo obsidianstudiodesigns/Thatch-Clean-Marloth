@@ -95,4 +95,13 @@
       }
     });
   }
+
+  // Process video: play muted while on screen, pause when scrolled away.
+  const vid = document.querySelector('.process__video');
+  if (vid && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+      else vid.pause();
+    }, { threshold: 0.35 }).observe(vid);
+  }
 })();

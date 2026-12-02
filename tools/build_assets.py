@@ -21,18 +21,37 @@ GOLD = (240, 180, 41)
 ON = (238, 244, 251)
 ON2 = (185, 203, 227)
 
+# Client photos only (no AI images). Raw files: _source/client/ (copied from Content/).
+# c1 clean thatch + scaffold ladder, c2 web on a fan light, c3 web under the thatch edge,
+# c4 webs by an aircon, c5 clean thatch ceiling, c6 "From weathered to wow" flyer.
 # name: (source, crop as fractions l, t, r, b or None, widths)
 IMAGES = {
-    "hero-wide": ("gen/hero-wide.png", None, (960, 1536)),
-    "hero-tall": ("gen/hero-tall.png", None, (540, 864)),
-    "cobweb": ("gen/cobweb.png", None, (720, 1280)),
-    "fumigate": ("gen/fumigate.png", None, (600, 960)),
-    "vacuum": ("gen/vacuum.png", None, (600, 960)),
-    "mist": ("gen/mist.png", None, (600, 960)),
-    "deck": ("gen/deck.png", None, (720, 1280)),
-    "house": ("gen/house.png", None, (960, 1280)),
-    "landscape": ("gen/landscape.png", None, (960, 1536)),
+    "hero-arch": ("client/c5.jpg", (.33, 0, .88, 1), (540, 702)),
+    "scaffold": ("client/c1.jpg", None, (600, 960)),
+    "webs-aircon": ("client/c4.jpg", None, (600, 1000)),
+    "webs-fan": ("client/c2.jpg", (0, .08, 1, .92), (480,)),
+    "webs-edge": ("client/c3.jpg", (0, .05, 1, .89), (480,)),
+    "deck-before-after": ("client/c6.jpg", (715 / 1131, 170 / 1600, 1105 / 1131, 600 / 1600), (390,)),
+    "beams-before-after": ("client/c6.jpg", (562 / 1131, 1142 / 1600, 1100 / 1131, 1355 / 1600), (538,)),
+    "video-poster": ("client/poster.jpg", None, (848,)),
 }
+
+FFMPEG = os.path.join(os.path.dirname(os.__file__), "site-packages", "imageio_ffmpeg", "binaries", "ffmpeg-win-x86_64-v7.1.exe")
+
+
+def video():
+    """Compress the client's vacuuming video for the web and grab a poster frame."""
+    import subprocess
+    src = os.path.join(SRC, "client", "video.mp4")
+    out_dir = os.path.join(ROOT, "assets", "video")
+    os.makedirs(out_dir, exist_ok=True)
+    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", "1", "-i", src,
+                    "-frames:v", "1", "-q:v", "2", os.path.join(SRC, "client", "poster.jpg")], check=True)
+    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", src,
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-profile:v", "high",
+                    "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    "-c:a", "aac", "-b:a", "96k",
+                    os.path.join(out_dir, "thatch-vacuuming.mp4")], check=True)
 
 
 def load(rel, crop=None):
@@ -127,7 +146,7 @@ def og():
     # arch photo
     ax0, ax1, top = 790, 1120, 92
     aw = ax1 - ax0
-    photo = load("gen/hero-tall.png")
+    photo = load("client/c5.jpg", (.33, 0, .88, 1))
     r = max(aw / photo.width, (gy - top) / photo.height)
     photo = photo.resize((round(photo.width * r), round(photo.height * r)), Image.LANCZOS)
     px = (photo.width - aw) // 2
@@ -171,6 +190,7 @@ def icons():
 
 
 if __name__ == "__main__":
+    video()
     lines = []
     for name, (rel, crop, widths) in IMAGES.items():
         sizes = save_sizes(name, load(rel, crop), widths)
